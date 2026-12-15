@@ -1,0 +1,2 @@
+Fraunces, Manrope y JetBrains Mono se distribuyen bajo la SIL Open Font License 1.1
+(https://openfontlicense.org). Se obtuvieron de Google Fonts (subconjunto latino).

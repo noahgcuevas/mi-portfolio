@@ -84,9 +84,20 @@
     setTimeout(function () { node.remove(); }, 2500);
   }
 
+  // Copia con la API moderna y, si el navegador la rechaza, con execCommand.
   function copyText(text, message) {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(text).then(function () { toast(message); }, function () {});
+    function fallback() {
+      var area = h('textarea', { readonly: '', 'aria-hidden': 'true', 'class': 'visually-hidden' });
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      area.remove();
+      if (ok) toast(message);
+    }
+    if (!navigator.clipboard) return fallback();
+    navigator.clipboard.writeText(text).then(function () { toast(message); }, fallback);
   }
 
   function formatDate(value) {

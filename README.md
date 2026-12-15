@@ -114,6 +114,10 @@ Repite el segundo comando cada vez que quieras publicar cambios.
 
 Cloudflare Pages quita el `.html` de las URLs (`/es/blog.html` pasa a `/es/blog`); el sitio funciona igual con ambas.
 
+### Seguridad
+
+`_headers` aplica una política CSP estricta: solo se ejecuta JS del propio sitio (`script-src 'self'`) y no puede incrustarse en otras webs. Por eso **no pongas scripts ni `style="…"` en línea en los HTML**: la CSP los bloquearía. Si algún día quieres cargar algo de otro dominio (otra fuente, analítica…), hay que añadirlo a esa política.
+
 ## Estructura
 
 ```
@@ -126,16 +130,19 @@ es/, en/             Páginas por idioma (plantillas mínimas)
 js/app.js            Pinta nav, páginas y pie a partir de content/
 js/markdown.js       Renderizador de Markdown de los artículos
 js/theme.js          Tema claro/oscuro
-css/                 reset, variables (colores, tamaños), layout, components
+js/redirect.js       Redirección de la raíz según idioma
+css/                 fonts, reset, variables (colores, tamaños), layout, components
 assets/img, icon/    Imágenes e iconos
 scripts/             check.py (validar), new-post.py (crear artículo)
-index.html           Redirección según idioma
+index.html           Raíz: redirige según idioma
+_headers             Cabeceras de seguridad (CSP…) de Cloudflare Pages
 404.html             Página de error
 ```
 
 ## Notas técnicas
 
 - **Idioma:** `index.html` usa `localStorage.lang`, luego `navigator.language`, por defecto `es`. El botón `EN`/`ES` va a la misma página en el otro idioma usando las rutas de `pages` en `site.json`, así que las páginas pueden llamarse distinto en cada idioma (`proyectos.html` / `projects.html`).
+- **Fuentes:** alojadas en `assets/fonts/` (Fraunces para títulos, Manrope para texto, JetBrains Mono para código; licencia OFL), sin pedir nada a Google. Se declaran en `css/fonts.css` y se asignan en `css/variables.css`. Para cambiarlas, sustituye el `.woff2` y ajusta esos dos archivos.
 - **Tema:** `js/theme.js` usa `localStorage.theme` o `prefers-color-scheme`.
 - **Botones:** idioma, tema, menú y redes comparten los tamaños de `--control`, `--control-lg` e `--icon-size` en `css/variables.css`.
 - **Nueva página:** copia `es/blog.html`, cambia `data-page`, y añade su entrada en `pages`/`nav` de `site.json` y un renderizador en `js/app.js`.

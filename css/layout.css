@@ -38,6 +38,7 @@ main {
 }
 
 .nav-brand {
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
   color: var(--text-primary);
@@ -93,6 +94,7 @@ main {
 }
 
 .hero-name {
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   margin-bottom: 0.15rem;
@@ -124,6 +126,7 @@ main {
 }
 
 .section-title h2 {
+  font-family: var(--font-display);
   font-size: 1.3rem;
   font-weight: 700;
 }
