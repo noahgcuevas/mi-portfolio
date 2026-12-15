@@ -81,10 +81,11 @@
     if (old) old.remove();
     var node = h('div', { 'class': 'toast', role: 'status', text: message });
     document.body.appendChild(node);
-    setTimeout(function () { node.remove(); }, 2500);
+    setTimeout(function () { node.remove(); }, 4000);
   }
 
   // Copia con la API moderna y, si el navegador la rechaza, con execCommand.
+  // Si tampoco funciona, el aviso muestra el texto para copiarlo a mano.
   function copyText(text, message) {
     function fallback() {
       var area = h('textarea', { readonly: '', 'aria-hidden': 'true', 'class': 'visually-hidden' });
@@ -94,7 +95,7 @@
       var ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       area.remove();
-      if (ok) toast(message);
+      toast(ok ? message : text);
     }
     if (!navigator.clipboard) return fallback();
     navigator.clipboard.writeText(text).then(function () { toast(message); }, fallback);
