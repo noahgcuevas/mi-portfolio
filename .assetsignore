@@ -1,0 +1,13 @@
+# Lo que NO se publica en la web
+.git
+.gitignore
+.devenv
+.devenv.flake.nix
+.openchamber
+.assetsignore
+wrangler.jsonc
+README.md
+devenv.nix
+scripts
+node_modules
+.wrangler

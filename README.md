@@ -1,6 +1,6 @@
 # mi-portfolio
 
-Portfolio estático y bilingüe (español / inglés) de Noah Gallardo Cuevas. No tiene build: se sirve tal cual desde Cloudflare Pages.
+Portfolio estático y bilingüe (español / inglés) de Noah Gallardo Cuevas. No tiene build: se sirve tal cual desde Cloudflare.
 
 **Todo el contenido vive en `content/`.** Los HTML son plantillas mínimas y no hay que tocarlos para añadir o cambiar nada.
 
@@ -90,29 +90,31 @@ Campos opcionales en cualquier entrada: `"summary": { "es": …, "en": … }` (r
 
 Copia el archivo a `assets/img/` (WebP recomendado) y referéncialo con ruta absoluta: `/assets/img/nombre.webp`.
 
-## Despliegue (Cloudflare Pages)
+## Despliegue (Cloudflare)
 
-El sitio no tiene build: Cloudflare solo sirve los archivos de la raíz del repo.
+El sitio se publica como Worker con archivos estáticos, sin build. La configuración está en `wrangler.jsonc` (el `name` debe coincidir con el nombre del proyecto en Cloudflare) y `.assetsignore` lista lo que **no** se publica (README, scripts…).
 
-**Opción A: conectar un repo de GitHub (despliegue automático en cada push)**
+**Conectado a GitHub (despliegue automático en cada push a `main`)**
 
-1. Sube el proyecto a GitHub.
-2. Cloudflare → *Workers & Pages* → *Create* → *Pages* → *Connect to Git* y elige el repo.
-3. *Build command*: vacío. *Build output directory*: `/` (o `.`).
-4. Cada `git push` a `main` publica la web en `https://<proyecto>.pages.dev`.
+En Cloudflare → *Workers & Pages* → *Create* → *Import a repository* → `noahgcuevas/mi-portfolio`:
 
-**Opción B: subida directa desde tu máquina (sirve con el repo solo en Codeberg)**
+- *Project name*: `mi-portfolio`
+- *Build command*: vacío
+- *Deploy command*: `npx wrangler deploy`
+- *Preview builds*: desactivado
+
+**A mano (sin conectar el repo)**
 
 ```bash
-npx wrangler login                                   # una vez
-npx wrangler pages deploy . --project-name mi-portfolio
+npx wrangler login    # una vez
+npx wrangler deploy
 ```
 
-Repite el segundo comando cada vez que quieras publicar cambios.
+**Probar en local como en Cloudflare** (URLs sin `.html`, 404 y cabeceras incluidas): `npx wrangler dev`.
 
-**Dominio propio:** en el proyecto de Cloudflare Pages → *Custom domains*.
+**Dominio propio:** en el proyecto → *Settings* → *Domains & Routes*.
 
-Cloudflare Pages quita el `.html` de las URLs (`/es/blog.html` pasa a `/es/blog`); el sitio funciona igual con ambas.
+Cloudflare quita el `.html` de las URLs (`/es/blog.html` pasa a `/es/blog`); el sitio funciona igual con ambas.
 
 ### Seguridad
 
@@ -135,7 +137,9 @@ css/                 fonts, reset, variables (colores, tamaños), layout, compon
 assets/img, icon/    Imágenes e iconos
 scripts/             check.py (validar), new-post.py (crear artículo)
 index.html           Raíz: redirige según idioma
-_headers             Cabeceras de seguridad (CSP…) de Cloudflare Pages
+_headers             Cabeceras de seguridad (CSP…) de Cloudflare
+wrangler.jsonc       Configuración de despliegue en Cloudflare
+.assetsignore        Archivos que no se publican
 404.html             Página de error
 ```
 

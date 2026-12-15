@@ -1,0 +1,11 @@
+{
+  // Despliegue en Cloudflare (Workers con archivos estáticos). Sin build.
+  // "name" debe coincidir con el nombre del proyecto en el panel de Cloudflare.
+  "name": "mi-portfolio",
+  "compatibility_date": "2026-12-15",
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}
