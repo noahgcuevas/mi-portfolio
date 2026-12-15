@@ -19,7 +19,7 @@
 
   --max-width: 780px;
   --nav-height: 56px;
-  --avatar-size: 72px;
+  --avatar-size: 160px;
 
   /* Tamaños de controles: todos los botones comparten estos valores */
   --control: 2.25rem;

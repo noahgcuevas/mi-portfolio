@@ -81,7 +81,7 @@ main {
 /* HERO (homepage) */
 .hero {
   text-align: center;
-  padding: 2rem 0;
+  padding: 3rem 0;
 }
 
 .hero-avatar {
@@ -89,28 +89,28 @@ main {
   height: var(--avatar-size);
   border-radius: 50%;
   object-fit: cover;
-  margin: 0 auto 1rem;
-  border: 3px solid var(--border);
+  margin: 0 auto 1.5rem;
+  border: 4px solid var(--border);
 }
 
 .hero-name {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.25rem;
 }
 
 .hero-id {
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   color: var(--text-muted);
   display: block;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.75rem;
 }
 
 .hero-bio {
-  font-size: 1rem;
+  font-size: 1.2rem;
   color: var(--text-secondary);
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .hero-links {
@@ -193,12 +193,16 @@ main {
   }
 
   .hero-avatar {
-    --avatar-size: 64px;
+    --avatar-size: 128px;
     width: var(--avatar-size);
     height: var(--avatar-size);
   }
 
   .hero-name {
-    font-size: 1.3rem;
+    font-size: 1.8rem;
+  }
+
+  .hero-bio {
+    font-size: 1.05rem;
   }
 }
