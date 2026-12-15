@@ -1,0 +1,25 @@
+[
+  {
+    "title": { "es": "Análisis de Políticas Públicas", "en": "Public Policy Analysis" },
+    "desc": {
+      "es": "Modelado de datos aplicado al impacto de políticas sociolaborales. Uso de R y Python para la limpieza y visualización de datos macroeconómicos.",
+      "en": "Data modeling applied to the impact of social and labor policies. Using R and Python for cleaning and visualizing macroeconomic data."
+    },
+    "image": "/assets/img/niels_bohr_dibujo-removebg-preview.png",
+    "url": "https://codeberg.org/noahgcuevas/Solar_System_Simulation",
+    "tags": ["r", "python", { "es": "políticas públicas", "en": "public policy" }]
+  },
+  {
+    "title": {
+      "es": "Visualización de Datos Demográficos",
+      "en": "Demographic Data Visualization"
+    },
+    "desc": {
+      "es": "Dashboard interactivo para visualizar la evolución demográfica y el envejecimiento poblacional en entornos urbanos.",
+      "en": "Interactive dashboard to visualize demographic evolution and population aging in urban environments."
+    },
+    "image": null,
+    "url": "",
+    "tags": ["dashboards", "data-science"]
+  }
+]

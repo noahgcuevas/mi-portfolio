@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="refresh" content="0;url=/es/">
+  <script>
+    (function() {
+      var lang = localStorage.getItem('lang');
+      if (lang === 'en') { window.location.replace('/en/'); }
+      else {
+        var b = navigator.language.slice(0,2);
+        window.location.replace(b === 'en' ? '/en/' : '/es/');
+      }
+    })();
+  </script>
+</head>
+<body></body>
+</html>

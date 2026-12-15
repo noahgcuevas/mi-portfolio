@@ -1,0 +1,6 @@
+.devenv/
+.devenv.flake.nix
+result
+.DS_Store
+node_modules/
+.openchamber/

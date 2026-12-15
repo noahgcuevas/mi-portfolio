@@ -1,0 +1,90 @@
+{
+  "name": "Noah Gallardo Cuevas",
+  "handle": "@noahgcuevas",
+  "avatar": "/assets/img/avatar.webp",
+
+  "tagline": {
+    "es": "Proyectos de datos y políticas públicas",
+    "en": "Data projects and public policy"
+  },
+
+  "intro": {
+    "es": [
+      "¡Hola! Bienvenido a mi portafolio. Aquí encontrarás mis proyectos de análisis de datos y publicaciones sobre políticas públicas.",
+      "Soy un apasionado por el análisis de datos y las políticas públicas. Me interesa usar la tecnología para entender y mejorar la sociedad.",
+      "Trabajo principalmente con R, Python y herramientas de visualización de datos. Creo en el código abierto y en el conocimiento compartido."
+    ],
+    "en": [
+      "Hi! Welcome to my portfolio. Here you'll find my data analysis projects and publications on public policy.",
+      "I'm passionate about data analysis and public policy. I'm interested in using technology to understand and improve society.",
+      "I primarily work with R, Python, and data visualization tools. I believe in open source and shared knowledge."
+    ]
+  },
+
+  "links": [
+    { "label": "Codeberg", "icon": "codeberg", "url": "https://codeberg.org/noahgcuevas" },
+    { "label": "GitHub", "icon": "github", "url": "https://github.com/noahgcuevas" },
+    { "label": "LinkedIn", "icon": "linkedin", "url": "https://linkedin.com/in/noahgcuevas" },
+    { "label": "Twitter", "icon": "twitter", "url": "https://x.com/noahgcuevas" },
+    { "label": "Email", "icon": "email", "url": "mailto:noahgcuevas@protonmail.com" }
+  ],
+
+  "nav": ["home", "blog", "projects"],
+
+  "pages": {
+    "home": {
+      "path": { "es": "/es/", "en": "/en/" },
+      "label": { "es": "Inicio", "en": "Home" },
+      "description": {
+        "es": "Portafolio de proyectos de datos y políticas públicas",
+        "en": "Portfolio of data projects and public policy"
+      }
+    },
+    "blog": {
+      "path": { "es": "/es/blog.html", "en": "/en/blog.html" },
+      "label": { "es": "Blog", "en": "Blog" },
+      "subtitle": {
+        "es": "Notas sobre datos, código libre y políticas",
+        "en": "Notes on data, open source, and policy"
+      },
+      "empty": { "es": "Aún no hay publicaciones.", "en": "No posts yet." }
+    },
+    "projects": {
+      "path": { "es": "/es/proyectos.html", "en": "/en/projects.html" },
+      "label": { "es": "Proyectos", "en": "Projects" },
+      "subtitle": {
+        "es": "Una selección de mis proyectos de datos y código abierto",
+        "en": "A selection of my data and open source projects"
+      },
+      "empty": { "es": "Aún no hay proyectos.", "en": "No projects yet." }
+    },
+    "post": {
+      "path": { "es": "/es/post.html", "en": "/en/post.html" },
+      "label": { "es": "Artículo", "en": "Post" }
+    }
+  },
+
+  "footer": "© {year} {name}",
+
+  "ui": {
+    "switchLang": { "es": "Cambiar idioma", "en": "Switch language" },
+    "switchTheme": { "es": "Cambiar tema", "en": "Switch theme" },
+    "emailCopied": { "es": "Correo copiado al portapapeles", "en": "Email copied to clipboard" },
+    "menu": { "es": "Menú", "en": "Menu" },
+    "backToBlog": { "es": "← Volver al blog", "en": "← Back to blog" },
+    "notFoundTitle": { "es": "Página no encontrada", "en": "Page not found" },
+    "notFoundText": {
+      "es": "Lo siento, no pude encontrar lo que buscabas.",
+      "en": "Sorry, I couldn't find what you were looking for."
+    },
+    "backHome": { "es": "Volver al inicio", "en": "Back to home" },
+    "loadError": {
+      "es": "No se pudo cargar el contenido.",
+      "en": "Content could not be loaded."
+    },
+    "onlyOtherLang": {
+      "es": "Este artículo aún no está disponible en español.",
+      "en": "This post isn't available in English yet."
+    }
+  }
+}
